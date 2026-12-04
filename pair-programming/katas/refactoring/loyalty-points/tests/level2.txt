@@ -1,0 +1,23 @@
+# Level 2: the new requirement, a platinum tier and a dining category.
+
+## platinum adds 50%, has no cap and gets the weekend grocery promo
+points 1 platinum grocery 1000 mon -> 30
+points 2 platinum grocery 1000 sat -> 60
+points 3 platinum travel 300000 mon -> 22500
+points 4 platinum books 1000 mon -> 15
+
+## dining earns 4 points per dollar
+points 5 basic dining 2500 mon -> 100
+points 6 silver dining 2500 sat -> 110
+points 7 gold dining 2500 mon -> 125
+points 8 platinum dining 2500 sun -> 150
+
+## refunds work for the new tier and category
+points 9 platinum dining -2500 mon -> -100
+points 10 basic dining -999 mon -> -36
+points 11 platinum grocery -1000 sat -> -20
+
+## everything else is unchanged
+points 12 diamond grocery 1000 mon -> 0
+points 13 gold grocery 10000 sun -> 500
+points 14 basic travel 120000 wed -> 5000

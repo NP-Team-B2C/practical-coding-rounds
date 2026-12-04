@@ -1,0 +1,8 @@
+{
+  "title": "Expense splitter",
+  "kind": "progressive",
+  "summary": "Shared expenses in cents: equal splits and balances, weighted shares and payments, settling up, then undo and history.",
+  "levels": 4,
+  "class": "ExpenseSplitter",
+  "files": {"python": "expense_splitter.py", "typescript": "expenseSplitter.ts", "java": "ExpenseSplitter.java", "go": "expensesplitter.go"}
+}

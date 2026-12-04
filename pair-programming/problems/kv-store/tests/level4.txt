@@ -1,0 +1,77 @@
+# Level 4: transactions
+
+## rollback undoes the changes made since begin
+set 1 a 1
+begin 2
+set 3 a 2
+set 4 b 3
+get 5 a -> 2
+rollback 6 -> true
+get 7 a -> 1
+get 8 b -> null
+count 9 -> 1
+
+## commit keeps the changes
+begin 1
+set 2 a 1
+commit 3 -> true
+get 4 a -> 1
+rollback 5 -> false
+
+## commit and rollback need an open transaction
+commit 1 -> false
+rollback 2 -> false
+
+## rollback brings back deleted keys
+set 1 a 1
+begin 2
+delete 3 a -> true
+get 4 a -> null
+rollback 5 -> true
+get 6 a -> 1
+
+## nested transactions roll back one level at a time
+set 1 a 1
+begin 2
+set 3 a 2
+begin 4
+set 5 a 3
+rollback 6 -> true
+get 7 a -> 2
+rollback 8 -> true
+get 9 a -> 1
+
+## the outer rollback also undoes a committed inner transaction
+begin 1
+set 2 a 1
+begin 3
+set 4 a 2
+commit 5 -> true
+get 6 a -> 2
+rollback 7 -> true
+get 8 a -> null
+
+## counters and scans see the transaction's own changes
+set 1 hits 5
+begin 2
+incr 3 hits 10 -> 15
+scan 4 h -> hits=15
+rollback 5 -> true
+get 6 hits -> 5
+
+## rollback restores expiry times
+set_with_ttl 1 s v 100
+begin 2
+set 3 s w
+ttl 4 s -> -1
+rollback 5 -> true
+ttl 6 s -> 95
+get 200 s -> null
+
+## a key that expired during the transaction stays expired after rollback
+set_with_ttl 1 t v 5
+begin 2
+set 3 u 1
+rollback 10 -> true
+get 11 t -> null
+get 12 u -> null

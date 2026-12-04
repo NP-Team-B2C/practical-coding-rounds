@@ -1,0 +1,59 @@
+# Level 2: route limits
+
+## a route limit applies per client and route
+set_limit 0 100 60
+add_route 0 /login 2 60
+allow_route 1 ana /login -> true
+allow_route 2 ana /login -> true
+allow_route 3 ana /login -> false
+allow_route 4 ben /login -> true
+used_route 5 ana /login -> 2
+used_route 6 ben /login -> 1
+
+## routes without a rule only use the overall limit
+set_limit 0 2 60
+allow_route 1 ana /home -> true
+allow_route 2 ana /search -> true
+allow_route 3 ana /home -> false
+used_route 4 ana /home -> null
+used 5 ana -> 2
+
+## a request must pass both limits and counts toward both
+set_limit 0 3 60
+add_route 0 /pay 1 60
+allow_route 1 ana /pay -> true
+allow_route 2 ana /pay -> false
+used 3 ana -> 1
+allow 4 ana -> true
+allow_route 5 ana /home -> true
+allow 6 ana -> false
+allow_route 7 ana /pay -> false
+used_route 8 ana /pay -> 1
+
+## route windows are independent of the overall window
+set_limit 0 10 100
+add_route 0 /otp 1 10
+allow_route 1 ana /otp -> true
+allow_route 9 ana /otp -> false
+allow_route 10 ana /otp -> true
+used 11 ana -> 2
+used_route 12 ana /otp -> 1
+
+## add_route replaces the rule and resets that route's counts
+set_limit 0 10 60
+add_route 0 /a 1 60
+allow_route 1 ana /a -> true
+allow_route 2 ana /a -> false
+add_route 3 /a 3 60
+used_route 4 ana /a -> 0
+allow_route 5 ana /a -> true
+used_route 6 ana /a -> 1
+
+## set_limit resets only the overall counts
+set_limit 0 5 60
+add_route 0 /a 1 60
+allow_route 1 ana /a -> true
+set_limit 2 5 60
+used 3 ana -> 0
+used_route 4 ana /a -> 1
+allow_route 5 ana /a -> false

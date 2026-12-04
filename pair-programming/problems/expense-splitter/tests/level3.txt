@@ -1,0 +1,41 @@
+# Level 3: settling up
+
+## one debtor and one creditor
+add_person 1 ana -> true
+add_person 2 ben -> true
+add_expense 3 ana 1000 ana,ben -> e1
+settle_up 4 -> ben->ana:500
+
+## nothing to settle
+add_person 1 ana -> true
+add_person 2 ben -> true
+settle_up 3 ->
+add_expense 4 ana 100 ana -> e1
+settle_up 5 ->
+
+## the biggest debt pays the biggest credit first
+add_person 1 ana -> true
+add_person 2 ben -> true
+add_person 3 cy -> true
+add_person 4 dan -> true
+add_expense 5 ana 4000 ana,ben,cy,dan -> e1
+add_expense 6 ben 2000 ana,ben,cy,dan -> e2
+settle_up 7 -> cy->ana:1500, dan->ana:1000, dan->ben:500
+balance 8 cy -> -1500
+
+## payments count before settling up
+add_person 1 ana -> true
+add_person 2 ben -> true
+add_person 3 cy -> true
+add_expense 4 ana 900 ana,ben,cy -> e1
+pay 5 ben ana 300 -> true
+settle_up 6 -> cy->ana:300
+
+## ties are broken alphabetically on both sides
+add_person 1 ben -> true
+add_person 2 ana -> true
+add_person 3 dan -> true
+add_person 4 cy -> true
+add_expense 5 ben 1000 ana,cy -> e1
+add_expense 6 dan 1000 ana,cy -> e2
+settle_up 7 -> ana->ben:1000, cy->dan:1000

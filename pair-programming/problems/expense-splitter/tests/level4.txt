@@ -1,0 +1,57 @@
+# Level 4: undo and history
+
+## undo removes an expense from every balance
+add_person 1 ana -> true
+add_person 2 ben -> true
+add_expense 3 ana 1000 ana,ben -> e1
+add_expense 4 ben 400 ana,ben -> e2
+undo 5 e1 -> true
+balance 6 ana -> -200
+balance 7 ben -> 200
+undo 8 e1 -> false
+undo 9 e9 -> false
+
+## ids are not reused after undo
+add_person 1 ana -> true
+add_person 2 ben -> true
+add_expense 3 ana 100 ana,ben -> e1
+undo 4 e1 -> true
+add_expense 5 ana 100 ana,ben -> e2
+
+## balance_at counts what happened up to that time
+add_person 1 ana -> true
+add_person 2 ben -> true
+add_expense 10 ana 1000 ana,ben -> e1
+pay 20 ben ana 200 -> true
+add_expense 30 ben 600 ana,ben -> e2
+balance_at 40 ana 5 -> 0
+balance_at 41 ana 10 -> 500
+balance_at 42 ana 25 -> 300
+balance_at 43 ana 30 -> 0
+balance 44 ana -> 0
+balance_at 45 zed 30 -> null
+
+## undone expenses do not count in the past either
+add_person 1 ana -> true
+add_person 2 ben -> true
+add_expense 10 ana 1000 ana,ben -> e1
+undo 20 e1 -> true
+balance_at 30 ana 15 -> 0
+settle_up 31 ->
+
+## settle_up after an undo
+add_person 1 ana -> true
+add_person 2 ben -> true
+add_person 3 cy -> true
+add_expense 4 ana 900 ana,ben,cy -> e1
+add_expense 5 cy 300 ben,cy -> e2
+undo 6 e1 -> true
+settle_up 7 -> ben->cy:150
+
+## undo works for weighted expenses too
+add_person 1 ana -> true
+add_person 2 ben -> true
+add_expense_shares 3 ana 300 ana:1,ben:2 -> e1
+balance 4 ben -> -200
+undo 5 e1 -> true
+balance 6 ben -> 0

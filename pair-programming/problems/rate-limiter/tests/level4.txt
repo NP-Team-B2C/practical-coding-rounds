@@ -1,0 +1,66 @@
+# Level 4: rejection reports and bans
+
+## rejected counts every rejected request
+set_limit 0 1 60
+allow 1 ana -> true
+allow 2 ana -> false
+allow 3 ana -> false
+rejected 4 ana -> 2
+rejected 5 ben -> 0
+
+## route rejections count too
+set_limit 0 5 60
+add_route 0 /a 1 60
+allow_route 1 ana /a -> true
+allow_route 2 ana /a -> false
+rejected 3 ana -> 1
+
+## rejections survive a reset
+set_limit 0 1 60
+allow 1 ana -> true
+allow 2 ana -> false
+set_limit 3 1 60
+set_mode 4 sliding
+rejected 5 ana -> 1
+
+## top_rejected ranks by rejections, then by name
+set_limit 0 1 60
+allow 1 cy -> true
+allow 2 cy -> false
+allow 3 ana -> true
+allow 4 ana -> false
+allow 5 ana -> false
+allow 6 ben -> true
+allow 7 ben -> false
+allow 8 dan -> true
+top_rejected 9 2 -> ana(2), ben(1)
+top_rejected 10 5 -> ana(2), ben(1), cy(1)
+
+## top_rejected is empty when nothing was rejected
+allow 1 ana -> true
+top_rejected 2 3 ->
+
+## a banned client is rejected until the ban ends
+set_limit 0 5 60
+allow 1 ana -> true
+ban 2 ana 10
+allow 3 ana -> false
+allow 11 ana -> false
+allow 12 ana -> true
+used 13 ana -> 2
+rejected 14 ana -> 2
+
+## bans cover routes and do not use up the route limit
+set_limit 0 5 60
+add_route 0 /a 1 60
+ban 1 ana 5
+allow_route 2 ana /a -> false
+allow_route 6 ana /a -> true
+used_route 7 ana /a -> 1
+rejected 8 ana -> 1
+
+## a new ban replaces the old one
+ban 1 ana 100
+ban 2 ana 3
+allow 4 ana -> false
+allow 5 ana -> true

@@ -1,0 +1,9 @@
+# operation: argument types (int or str), in order. Every operation takes the timestamp first.
+add_person: int str
+add_expense: int str int str
+balance: int str
+add_expense_shares: int str int str
+pay: int str str int
+settle_up: int
+undo: int str
+balance_at: int str int

@@ -1,0 +1,8 @@
+{
+  "title": "Key-value store",
+  "kind": "progressive",
+  "summary": "An in-memory key-value store: get and set, prefix scans and counters, expiry, then nested transactions.",
+  "levels": 4,
+  "class": "KvStore",
+  "files": {"python": "kv_store.py", "typescript": "kvStore.ts", "java": "KvStore.java", "go": "kvstore.go"}
+}

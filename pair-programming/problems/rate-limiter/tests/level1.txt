@@ -1,0 +1,56 @@
+# Level 1: a fixed window per client
+
+## requests over the limit are rejected
+set_limit 0 3 10
+allow 1 ana -> true
+allow 2 ana -> true
+allow 3 ana -> true
+allow 4 ana -> false
+used 5 ana -> 3
+
+## a new window starts fresh
+set_limit 0 2 10
+allow 8 ana -> true
+allow 9 ana -> true
+allow 9 ana -> false
+allow 10 ana -> true
+used 10 ana -> 1
+used 19 ana -> 1
+used 20 ana -> 0
+
+## each client has its own count
+set_limit 0 1 60
+allow 1 ana -> true
+allow 2 ben -> true
+allow 3 ana -> false
+used 4 ben -> 1
+used 5 cy -> 0
+
+## rejected requests are not counted
+set_limit 0 2 10
+allow 1 ana -> true
+allow 2 ana -> true
+allow 3 ana -> false
+allow 4 ana -> false
+used 5 ana -> 2
+allow 10 ana -> true
+used 11 ana -> 1
+
+## the default limit is 5 per 60 seconds
+allow 1 ana -> true
+allow 2 ana -> true
+allow 3 ana -> true
+allow 4 ana -> true
+allow 5 ana -> true
+allow 6 ana -> false
+allow 60 ana -> true
+
+## set_limit resets every count
+set_limit 0 1 100
+allow 1 ana -> true
+allow 2 ana -> false
+set_limit 3 2 100
+used 4 ana -> 0
+allow 5 ana -> true
+allow 6 ana -> true
+allow 7 ana -> false

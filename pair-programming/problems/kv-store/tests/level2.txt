@@ -1,0 +1,50 @@
+# Level 2: scan and incr
+
+## scan returns matching keys in text order
+set 1 user:2 bo
+set 2 user:10 al
+set 3 order:1 x
+set 4 user:1 cy
+scan 5 user: -> user:1=cy, user:10=al, user:2=bo
+scan 6 order -> order:1=x
+
+## scan with no match is empty
+set 1 a 1
+scan 2 b ->
+
+## incr starts a missing key at zero
+incr 1 visits 1 -> 1
+incr 2 visits 5 -> 6
+get 3 visits -> 6
+
+## incr accepts negative amounts
+set 1 stock 10
+incr 2 stock -3 -> 7
+incr 3 stock -10 -> -3
+get 4 stock -> -3
+
+## incr on a word leaves it unchanged
+set 1 name ada
+incr 2 name 1 -> null
+get 3 name -> ada
+
+## incr reads leading zeros and minus signs
+set 1 n 007
+incr 2 n 1 -> 8
+set 3 m -5
+incr 4 m 2 -> -3
+
+## only whole numbers count as integers
+set 1 a 1.5
+incr 2 a 1 -> null
+set 3 b 5x
+incr 4 b 1 -> null
+set 5 c -
+incr 6 c 1 -> null
+get 7 a -> 1.5
+
+## counters show up in scans and counts
+incr 1 hits:home 2 -> 2
+incr 2 hits:about 1 -> 1
+scan 3 hits: -> hits:about=1, hits:home=2
+count 4 -> 2
