@@ -1,0 +1,60 @@
+# Level 3: sliding windows
+
+## fixed windows allow a burst across the edge
+set_limit 0 2 10
+allow 8 ana -> true
+allow 9 ana -> true
+allow 10 ana -> true
+allow 11 ana -> true
+
+## sliding windows stop the burst
+set_limit 0 2 10
+set_mode 0 sliding
+allow 8 ana -> true
+allow 9 ana -> true
+allow 10 ana -> false
+allow 11 ana -> false
+allow 18 ana -> true
+allow 19 ana -> true
+allow 20 ana -> false
+
+## used reports the sliding count
+set_limit 0 3 10
+set_mode 0 sliding
+allow 1 ana -> true
+allow 2 ana -> true
+allow 8 ana -> true
+used 10 ana -> 3
+used 11 ana -> 2
+used 12 ana -> 1
+used 18 ana -> 0
+
+## sliding mode applies to route limits too
+set_limit 0 10 60
+add_route 0 /otp 1 30
+set_mode 0 sliding
+allow_route 10 ana /otp -> true
+allow_route 39 ana /otp -> false
+allow_route 40 ana /otp -> true
+used_route 41 ana /otp -> 1
+used 42 ana -> 2
+
+## switching mode resets every count
+set_limit 0 1 100
+add_route 0 /a 1 100
+allow_route 1 ana /a -> true
+allow 2 ana -> false
+set_mode 3 sliding
+used 4 ana -> 0
+used_route 5 ana /a -> 0
+allow 6 ana -> true
+set_mode 7 fixed
+allow 8 ana -> true
+allow 9 ana -> false
+
+## a rejected request does not use up the sliding window
+set_limit 0 1 10
+set_mode 0 sliding
+allow 1 ana -> true
+allow 5 ana -> false
+allow 11 ana -> true

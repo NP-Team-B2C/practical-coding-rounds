@@ -1,0 +1,2 @@
+# operation: argument types (int or str), in order.
+points: int str str int str

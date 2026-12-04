@@ -1,0 +1,15 @@
+{
+  "name": "pairing-workspace",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node runTests.ts",
+    "test:tsx": "tsx runTests.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0"
+  }
+}

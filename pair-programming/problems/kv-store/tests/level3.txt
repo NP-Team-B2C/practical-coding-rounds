@@ -1,0 +1,48 @@
+# Level 3: expiry
+
+## a key with a ttl exists until it expires
+set_with_ttl 10 session abc 5
+get 14 session -> abc
+get 15 session -> null
+
+## ttl reports the remaining lifetime
+set_with_ttl 10 token t1 30
+ttl 12 token -> 28
+set 13 plain v
+ttl 14 plain -> -1
+ttl 15 missing -> null
+ttl 40 token -> null
+
+## expired keys disappear from every operation
+set_with_ttl 1 a 1 10
+set 2 b 2
+count 5 -> 2
+scan 6 a -> a=1
+count 11 -> 1
+scan 12 a ->
+delete 13 a -> false
+get 14 b -> 2
+
+## set removes an expiry and set_with_ttl replaces it
+set_with_ttl 1 k v1 10
+set 2 k v2
+ttl 3 k -> -1
+get 50 k -> v2
+set_with_ttl 60 k v3 5
+set_with_ttl 62 k v4 20
+ttl 63 k -> 19
+get 70 k -> v4
+
+## incr keeps a live key's expiry and restarts an expired key without one
+set_with_ttl 1 c 5 10
+incr 2 c 1 -> 6
+ttl 3 c -> 8
+incr 20 c 1 -> 1
+ttl 21 c -> -1
+
+## an expired key can be set again
+set_with_ttl 1 x old 2
+get 3 x -> null
+set 4 x new
+get 5 x -> new
+count 6 -> 1

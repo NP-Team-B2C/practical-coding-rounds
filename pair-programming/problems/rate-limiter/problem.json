@@ -1,0 +1,8 @@
+{
+  "title": "API rate limiter",
+  "kind": "progressive",
+  "summary": "Limit requests per client: fixed windows, per-route rules, sliding windows, then rejection reports and bans.",
+  "levels": 4,
+  "class": "RateLimiter",
+  "files": {"python": "rate_limiter.py", "typescript": "rateLimiter.ts", "java": "RateLimiter.java", "go": "ratelimiter.go"}
+}

@@ -1,0 +1,55 @@
+# Level 1: people, equal splits, balances
+
+## an expense split equally between two people
+add_person 1 ana -> true
+add_person 2 ben -> true
+add_expense 3 ana 1000 ana,ben -> e1
+balance 4 ana -> 500
+balance 5 ben -> -500
+
+## names must be unique and known
+add_person 1 ana -> true
+add_person 2 ana -> false
+balance 3 ana -> 0
+balance 4 zed -> null
+
+## leftover cents go to participants in alphabetical order
+add_person 1 cy -> true
+add_person 2 ana -> true
+add_person 3 ben -> true
+add_expense 4 cy 1000 cy,ana,ben -> e1
+balance 5 ana -> -334
+balance 6 ben -> -333
+balance 7 cy -> 667
+
+## the payer does not have to take part
+add_person 1 ana -> true
+add_person 2 ben -> true
+add_person 3 cy -> true
+add_expense 4 ana 900 ben,cy -> e1
+balance 5 ana -> 900
+balance 6 ben -> -450
+balance 7 cy -> -450
+
+## invalid expenses are rejected and do not use an id
+add_person 1 ana -> true
+add_person 2 ben -> true
+add_expense 3 ana 0 ana,ben -> null
+add_expense 4 ana -5 ana,ben -> null
+add_expense 5 zed 100 ana -> null
+add_expense 6 ana 100 ana,zed -> null
+add_expense 7 ana 100 ana,ana -> null
+add_expense 8 ana 100 ben -> e1
+add_expense 9 ben 50 ana -> e2
+balance 10 ana -> 50
+balance 11 ben -> -50
+
+## balances add up over several expenses
+add_person 1 ana -> true
+add_person 2 ben -> true
+add_person 3 cy -> true
+add_expense 4 ana 3000 ana,ben,cy -> e1
+add_expense 5 ben 1500 ana,ben,cy -> e2
+balance 6 ana -> 1500
+balance 7 ben -> 0
+balance 8 cy -> -1500

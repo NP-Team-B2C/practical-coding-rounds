@@ -1,0 +1,62 @@
+# Level 2: weighted shares and payments
+
+## shares split by weight
+add_person 1 ana -> true
+add_person 2 ben -> true
+add_expense_shares 3 ana 900 ana:2,ben:1 -> e1
+balance 4 ana -> 300
+balance 5 ben -> -300
+
+## equal weights behave like an equal split
+add_person 1 ana -> true
+add_person 2 ben -> true
+add_person 3 cy -> true
+add_expense_shares 4 cy 1000 cy:1,ben:1,ana:1 -> e1
+balance 5 ana -> -334
+balance 6 cy -> 667
+
+## leftover cents after rounding down go in alphabetical order
+add_person 1 ana -> true
+add_person 2 ben -> true
+add_person 3 cy -> true
+add_expense_shares 4 ben 101 ana:2,ben:1,cy:1 -> e1
+balance 5 ana -> -51
+balance 6 ben -> 76
+balance 7 cy -> -25
+
+## invalid shares are rejected
+add_person 1 ana -> true
+add_person 2 ben -> true
+add_expense_shares 3 ana 100 ana:0,ben:1 -> null
+add_expense_shares 4 ana 100 ana:x -> null
+add_expense_shares 5 ana 100 ana:1,zed:1 -> null
+add_expense_shares 6 ana 100 ana:1,ana:2 -> null
+add_expense_shares 7 ana 100 ana2 -> null
+add_expense_shares 8 ana 0 ana:1 -> null
+add_expense_shares 9 ana 100 ben:3 -> e1
+balance 10 ben -> -100
+
+## both kinds of expense share one id sequence
+add_person 1 ana -> true
+add_person 2 ben -> true
+add_expense 3 ana 100 ana,ben -> e1
+add_expense_shares 4 ben 100 ana:1 -> e2
+add_expense 5 ana 100 ben -> e3
+
+## payments settle debts
+add_person 1 ana -> true
+add_person 2 ben -> true
+add_expense 3 ana 1000 ana,ben -> e1
+pay 4 ben ana 500 -> true
+balance 5 ana -> 0
+balance 6 ben -> 0
+
+## invalid payments are rejected
+add_person 1 ana -> true
+add_person 2 ben -> true
+pay 3 ana ana 10 -> false
+pay 4 ana zed 10 -> false
+pay 5 ana ben 0 -> false
+pay 6 ana ben 10 -> true
+balance 7 ana -> 10
+balance 8 ben -> -10

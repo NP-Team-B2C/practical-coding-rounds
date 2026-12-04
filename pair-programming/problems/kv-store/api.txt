@@ -1,0 +1,12 @@
+# operation: argument types (int or str), in order. Every operation takes the timestamp first.
+set: int str str
+get: int str
+delete: int str
+count: int
+scan: int str
+incr: int str int
+set_with_ttl: int str str int
+ttl: int str
+begin: int
+rollback: int
+commit: int

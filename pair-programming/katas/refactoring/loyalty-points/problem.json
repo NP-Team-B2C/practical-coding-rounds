@@ -1,0 +1,8 @@
+{
+  "title": "Loyalty points (refactoring kata)",
+  "kind": "refactoring",
+  "summary": "Legacy points calculator with characterization tests: refactor it safely, then add a tier and a category.",
+  "levels": 2,
+  "class": "LoyaltyCalculator",
+  "files": {"python": "loyalty.py", "typescript": "loyalty.ts", "java": "LoyaltyCalculator.java", "go": "loyalty.go"}
+}

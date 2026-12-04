@@ -1,0 +1,34 @@
+# Level 1: characterization tests. They record what the legacy code does today, odd parts
+# included. Keep every one of them passing while you refactor.
+
+## basic purchases by category
+points 1 basic grocery 2599 mon -> 50
+points 2 basic fuel 4000 tue -> 120
+points 3 basic travel 120000 wed -> 5000
+points 4 basic books 999 thu -> 9
+points 5 basic grocery 2599 sat -> 50
+
+## silver adds 10% and caps at 10000
+points 6 silver grocery 2599 mon -> 55
+points 7 silver grocery 2599 sat -> 110
+points 8 silver travel 300000 fri -> 10000
+points 9 silver fuel 1999 sun -> 62
+
+## gold adds 25% and has no cap
+points 10 gold grocery 10000 sun -> 500
+points 11 gold travel 300000 mon -> 18750
+points 12 gold books 50 mon -> 0
+points 13 gold fuel 101 mon -> 3
+
+## refunds take points back without bonus, promo or cap
+points 14 basic grocery -2599 mon -> -50
+points 15 gold travel -10000 sat -> -500
+points 16 silver grocery -1000 sun -> -20
+points 17 basic travel -200000 mon -> -10000
+
+## odd inputs the current code accepts
+points 18 vip grocery 1000 mon -> 0
+points 19 gold grocery 1000 Sat -> 25
+points 20 gold grocery 0 mon -> 0
+points 21 silver fuel 99 mon -> 0
+points 22 gold GROCERY 1000 mon -> 12

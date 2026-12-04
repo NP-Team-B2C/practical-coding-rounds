@@ -1,0 +1,11 @@
+# operation: argument types (int or str), in order. Every operation takes the timestamp first.
+set_limit: int int int
+allow: int str
+used: int str
+add_route: int str int int
+allow_route: int str str
+used_route: int str str
+set_mode: int str
+rejected: int str
+top_rejected: int int
+ban: int str int

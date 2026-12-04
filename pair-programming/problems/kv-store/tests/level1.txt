@@ -1,0 +1,35 @@
+# Level 1: set, get, delete, count
+
+## set then get returns the value
+set 1 name ada
+get 2 name -> ada
+
+## get of a missing key is null
+get 1 missing -> null
+
+## set replaces the old value
+set 1 city paris
+set 2 city rome
+get 3 city -> rome
+
+## delete removes a key once
+set 1 a 1
+delete 2 a -> true
+get 3 a -> null
+delete 4 a -> false
+
+## count tracks the keys that exist
+count 1 -> 0
+set 2 a 1
+set 3 b 2
+set 4 a 3
+count 5 -> 2
+delete 6 b -> true
+count 7 -> 1
+
+## keys are case-sensitive
+set 1 Key upper
+set 2 key lower
+get 3 Key -> upper
+get 4 key -> lower
+count 5 -> 2
