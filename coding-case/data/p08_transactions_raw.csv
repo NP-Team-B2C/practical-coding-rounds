@@ -1,0 +1,16 @@
+txn_id,timestamp,merchant,amount,currency,status,customer_id
+T001,2026-11-01T09:12:00,Coffee Hub,4.50,USD,settled,C01
+T002,2026-11-01T09:45:00,coffee hub ,5.25,USD,settled,C02
+T003,2026-11-01T10:02:00,COFFEE HUB,$12.00,USD,settled,C03
+T004,2026-11-01T11:30:00,Book Nook,25.00,USD,settled,C01
+T004,2026-11-01T11:30:00,Book Nook,25.00,USD,settled,C01
+T006,2026-11-02T14:00:00,Book Nook,-25.00,USD,settled,C01
+T007,2026-11-02T15:10:00,Tech Town,"1,250.00",USD,settled,C04
+T008,2026-11-02T15:20:00,Tech Town,899.00,USD,declined,C05
+T009,2026-11-03T08:00:00,TEST_MERCHANT,1.00,USD,settled,C99
+T010,2026-11-03T12:00:00,Tech Town,200.00,EUR,settled,C06
+T011,2026-11-03T12:30:00,Book Nook,,USD,settled,C07
+T012,2026-11-04T09:00:00,Coffee Hub,6.75,USD,reversed,C02
+T013,2026-11-04T16:45:00,Tech Town,-150.00,USD,settled,C04
+T014,2026-11-05T10:15:00,Book Nook,40.00,EUR,settled,C08
+T015,2026-11-05T13:00:00,Coffee Hub,3.95,USD,settled,C09

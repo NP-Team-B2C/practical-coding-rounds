@@ -1,0 +1,7 @@
+intent,monthly_contacts,containment_rate,avg_turns,input_tokens_per_turn,output_tokens_per_turn
+balance_inquiry,900000,0.92,3,1200,150
+payment_due_date,600000,0.90,3,1200,120
+card_lock_unlock,300000,0.85,4,1500,180
+rewards_redemption,250000,0.70,6,2000,250
+fraud_alert_followup,150000,0.55,7,2200,260
+dispute_charge,200000,0.40,8,2500,300
