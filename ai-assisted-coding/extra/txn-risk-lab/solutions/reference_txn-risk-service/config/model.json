@@ -1,0 +1,67 @@
+{
+  "version": "fraud-lr-2026.11",
+  "intercept": -4.2,
+  "weights": {
+    "amount_z": 0.9,
+    "is_new_account": 0.6,
+    "txn_count_10m": 0.45,
+    "card_not_present": 0.8,
+    "night_time": 0.35,
+    "merchant_risk": 1.6,
+    "foreign": 0.7,
+    "country_changed": 0.9
+  },
+  "thresholds": {
+    "review": 0.3,
+    "decline": 0.7
+  },
+  "rules": {
+    "blocked_categories": [
+      "gambling_offshore"
+    ],
+    "velocity_max": 5,
+    "velocity_window_minutes": 10
+  },
+  "merchant_risk": {
+    "grocery": 0.05,
+    "restaurants": 0.1,
+    "fuel": 0.15,
+    "travel": 0.4,
+    "electronics": 0.6,
+    "gift_cards": 0.9,
+    "default": 0.2
+  },
+  "drift": {
+    "amount_edges": [
+      0,
+      10,
+      25,
+      50,
+      100,
+      250,
+      500,
+      1000,
+      1000000000
+    ],
+    "baseline_shares": [
+      0.18,
+      0.22,
+      0.21,
+      0.17,
+      0.12,
+      0.06,
+      0.03,
+      0.01
+    ],
+    "psi_alert": 0.2
+  },
+  "category_thresholds": {
+    "travel": {
+      "decline": 0.85
+    },
+    "gift_cards": {
+      "review": 0.2,
+      "decline": 0.55
+    }
+  }
+}

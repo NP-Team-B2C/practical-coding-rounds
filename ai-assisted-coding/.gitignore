@@ -1,0 +1,13 @@
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+target/
+.idea/
+.vscode/
+.DS_Store
+card_portal.db
+.last_drill

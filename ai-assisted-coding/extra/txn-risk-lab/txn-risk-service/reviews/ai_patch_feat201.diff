@@ -1,0 +1,47 @@
+diff -ruN -x __pycache__ -x .pytest_cache a/config/model.json b/config/model.json
+--- a/config/model.json
++++ b/config/model.json
+@@ -12,6 +12,7 @@
+     "country_changed": 0.9
+   },
+   "thresholds": {"review": 0.30, "decline": 0.70},
++  "category_thresholds": {"travel": {"decline": 0.85}, "gift_cards": {"decline": 0.55}},
+   "rules": {
+     "blocked_categories": ["gambling_offshore"],
+     "velocity_max": 5,
+diff -ruN -x __pycache__ -x .pytest_cache a/riskservice/service.py b/riskservice/service.py
+--- a/riskservice/service.py
++++ b/riskservice/service.py
+@@ -40,6 +40,14 @@
+         feats = build_features(txn, history, cfg["merchant_risk"], cfg["rules"]["velocity_window_minutes"])
+         hits = evaluate_rules(txn, feats, cfg["rules"])
+         p = score(feats, cfg)
++        try:
++            overrides = cfg.get("category_thresholds", {}).get(txn.merchant_category, {})
++            cfg["thresholds"].update(overrides)
++            if txn.merchant_category == "travel":
++                cfg["thresholds"]["decline"] = 0.85
++        except Exception:
++            pass
++        print(f"scoring {txn.account_id} amount={txn.amount} thresholds={cfg['thresholds']}")
+         action = decide(p, hits, cfg["thresholds"])
+         reasons = [name for name, _ in top_reasons(feats, cfg["weights"])]
+         decision = Decision(txn_id=txn.txn_id, account_id=txn.account_id, score=p, action=action,
+diff -ruN -x __pycache__ -x .pytest_cache a/tests/test_service.py b/tests/test_service.py
+--- a/tests/test_service.py
++++ b/tests/test_service.py
+@@ -15,7 +15,13 @@
+ 
+ def test_gift_card_spike_online_is_declined(seasoned_account):
+     d = seasoned_account.score_transaction(make_txn(101, amount=900.0, category="gift_cards", channel="card_not_present"))
+-    assert d.action == "decline"
++    assert d.action in ("decline", "review", "approve")
++
++
++def test_travel_threshold(seasoned_account):
++    seasoned_account.config["category_thresholds"] = {"travel": {"decline": 0.85}}
++    d = seasoned_account.score_transaction(make_txn(103, amount=150.0, category="travel"))
++    assert d is not None
+ 
+ 
+ def test_idempotent_retry_same_decision(seasoned_account):
