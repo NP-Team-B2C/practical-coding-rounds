@@ -1,0 +1,37 @@
+:root { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #1f2933; background: #f5f7fa; }
+body { margin: 0; }
+.app { max-width: 1040px; margin: 0 auto; padding: 0 24px 48px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+.topbar h1 { font-size: 20px; color: #0e3d7e; margin: 0; }
+.tab { border: none; background: none; padding: 8px 12px; cursor: pointer; color: #52606d; font-size: 14px; }
+.tab.active { color: #0e3d7e; border-bottom: 2px solid #1b64be; }
+h2 { font-size: 18px; margin: 28px 0 12px; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.tile { background: #fff; border-radius: 8px; padding: 14px 16px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+.tile h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #7b8794; margin: 0 0 6px; }
+.big { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+.table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; }
+.table th, .table td { padding: 9px 12px; border-bottom: 1px solid #e4e7eb; font-size: 14px; text-align: left; }
+.table th { background: #f0f4f8; font-size: 12px; color: #52606d; text-transform: uppercase; }
+.num { text-align: right !important; font-variant-numeric: tabular-nums; }
+.credit { color: #0c7a43; }
+.muted { color: #7b8794; }
+.small { font-size: 12px; }
+.empty { color: #7b8794; padding: 16px 0; }
+.error { color: #b42318; }
+.tag { margin-left: 6px; font-size: 11px; background: #e3f8ee; color: #0c7a43; padding: 1px 6px; border-radius: 10px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 10px; background: #e4e7eb; }
+.badge-pending, .badge-scheduled { background: #fff3c4; color: #8d5b00; }
+.badge-posted, .badge-active, .badge-completed { background: #e3f8ee; color: #0c7a43; }
+.badge-declined, .badge-failed, .badge-closed { background: #fde8e8; color: #b42318; }
+.badge-frozen { background: #e0ecff; color: #1b4fa0; }
+.filters { display: flex; gap: 16px; margin-bottom: 12px; }
+.filters label, .payment-form label { display: flex; flex-direction: column; font-size: 12px; color: #52606d; gap: 4px; }
+.pagination { display: flex; gap: 12px; align-items: center; justify-content: flex-end; padding: 12px 0; font-size: 14px; }
+.card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.card-tile { background: linear-gradient(135deg, #0e3d7e, #1b64be); color: #fff; border-radius: 12px; padding: 16px; }
+.card-tile header { display: flex; justify-content: space-between; align-items: center; }
+.card-number { font-size: 20px; letter-spacing: .08em; margin: 24px 0 8px; }
+.card-tile .muted { color: #cfe0f7; }
+.payment-form { display: flex; gap: 16px; align-items: flex-end; margin-bottom: 16px; }
+button { font: inherit; }
