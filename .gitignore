@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Node, Java, Go build output
+node_modules/
+dist/
+target/
+
+# practice workspaces created by the drill tools (kept out of the repository)
+agentic-drills/
+pairing-workspaces/
+.last_drill
+.last_session
+
+# editors and OS
+.idea/
+.vscode/
+.DS_Store
