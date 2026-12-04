@@ -1,0 +1,14 @@
+order_id,weight,unit,zone,service,order_value
+O-101,2.4,lb,5,standard,64.00
+O-102,0.8,lb,2,next_day,38.50
+O-103,1.5,kg,3,two_day,120.00
+O-104,6.0,lb,7,standard,89.99
+O-105,3.0,lb,4,standard,45.00
+O-106,,lb,6,standard,52.00
+O-107,4.2,lb,,two_day,73.00
+O-108,24.0,lb,5,standard,210.00
+O-109,1.0,lb,1,standard,19.99
+O-110,0,lb,3,standard,15.00
+O-102,0.8,lb,2,next_day,38.50
+O-111,9.5,lb,8,next_day,140.00
+O-112,12.0,lb,2,two_day,95.00

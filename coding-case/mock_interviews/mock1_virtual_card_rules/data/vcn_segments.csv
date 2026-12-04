@@ -1,0 +1,4 @@
+segment,active_users,cnp_spend_per_user,vcn_share,baseline_fraud_bps
+Heavy online shoppers,300000,9000,0.75,14
+Subscription-focused,500000,2400,0.80,8
+Occasional online,400000,1800,0.30,9
